@@ -1,0 +1,13 @@
+{
+  "name": "Ultrassom Terapêutico",
+  "short_name": "Ultrassom",
+  "description": "Guia de estudo sobre ultrassom terapêutico: física das ondas, parâmetros, efeitos, segurança e evidências.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3fafb",
+  "theme_color": "#0f5f5a",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

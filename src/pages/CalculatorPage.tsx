@@ -1,0 +1,6 @@
+import Container from "../components/ui/Container";
+import TimeCalculator from "../features/calculator/TimeCalculator";
+
+export default function CalculatorPage() {
+  return <><header className="border-b border-slate-200 bg-gradient-to-b from-brand-50 to-canvas"><Container className="py-10 sm:py-14"><p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-700">Ferramenta educativa</p><h1 className="mt-3 text-4xl font-semibold text-slate-950">Calculadora de tempo</h1><p className="mt-4 max-w-3xl text-lg leading-8 text-slate-700">Relacione a área de tratamento à ERA informada no manual do cabeçote.</p></Container></header><Container className="grid items-start gap-8 py-10 lg:grid-cols-[0.8fr_1.2fr]"><div><h2 className="text-2xl font-semibold text-slate-950">Como funciona</h2><p className="mt-3 leading-7 text-slate-700">A área é calculada por largura × comprimento. A relação didática apresentada é tempo = área ÷ ERA.</p><p className="mt-5 rounded-2xl border border-brand-200 bg-brand-50 p-4 font-semibold text-brand-900">Tempo (min) = área de tratamento ÷ ERA</p><p className="mt-5 text-sm leading-6 text-slate-600">O resultado é uma referência de estudo, não uma prescrição universal. Confirme o manual do equipamento e o protocolo clínico.</p></div><TimeCalculator /></Container></>;
+}
