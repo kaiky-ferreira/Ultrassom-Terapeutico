@@ -25,7 +25,7 @@ export default function HomePage() {
             </div>
           </div>
           <figure className="overflow-hidden rounded-[2rem] border-8 border-white bg-white shadow-card-hover">
-            <img src="/Aparelho-de-ultrassom-terapeutico-guia-para-fisioterapeutas-1024x683.png" alt="Aparelho de ultrassom terapêutico e sua aplicação em fisioterapia" className="aspect-[4/3] w-full object-cover" />
+            <img src="/Ultrassom.jpeg" alt="Aparelho de ultrassom terapêutico durante a aplicação em fisioterapia" className="aspect-[4/3] w-full object-cover" />
             <figcaption className="px-4 py-3 text-sm text-slate-600">Imagem ilustrativa do aparelho e da aplicação do ultrassom.</figcaption>
           </figure>
         </Container>
