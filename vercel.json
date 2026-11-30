@@ -3,5 +3,13 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "functions": {
+    "api/chat.ts": {
+      "includeFiles": "{src/data/topics.ts,server-config.ts}"
+    },
+    "api/inbox.ts": {
+      "includeFiles": "server-config.ts"
+    }
+  },
   "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
 }
