@@ -17,7 +17,7 @@ export default function HomePage() {
         <Container className="grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
           <div>
             <p className="inline-flex rounded-full border border-brand-200 bg-white px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-brand-800">Guia de consulta · Fisioterapia</p>
-            <h1 className="mt-5 max-w-2xl text-4xl font-semibold leading-tight text-slate-950 sm:text-5xl lg:text-6xl">Ultrassom terapêutico, <span className="text-brand-700">com clareza.</span></h1>
+            <h1 className="mt-5 max-w-2xl text-4xl font-semibold leading-tight text-slate-950 sm:text-5xl lg:text-6xl">Ultrassom terapêutico <span className="text-brand-700">com clareza.</span></h1>
             <p className="mt-5 max-w-xl text-lg leading-8 text-slate-700">Consulte conceitos essenciais, entenda os parâmetros e explore o que os resumos de pesquisa apresentam sobre o ultrassom pulsado e contínuo.</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link to="/artigos" className="rounded-xl bg-brand-700 px-5 py-3 font-semibold text-white shadow-sm hover:bg-brand-800">Explorar resumos</Link>
