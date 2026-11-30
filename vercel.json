@@ -5,10 +5,10 @@
   "outputDirectory": "dist",
   "functions": {
     "api/chat.ts": {
-      "includeFiles": "{src/data/topics.ts,server-config.ts}"
+      "includeFiles": "{src/data/topics.ts,api/_env.ts,server-config.ts}"
     },
     "api/inbox.ts": {
-      "includeFiles": "server-config.ts"
+      "includeFiles": "{api/_env.ts,server-config.ts}"
     }
   },
   "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
