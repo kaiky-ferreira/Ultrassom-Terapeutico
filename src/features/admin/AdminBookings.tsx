@@ -15,7 +15,7 @@ type AdminBookingsProps = {
   onStatus: (id: string, status: BookingStatus) => Promise<void>;
 };
 
-/** Consultas marcadas pelos visitantes, para os profissionais confirmarem ou cancelarem. */
+
 export default function AdminBookings({ bookings, onStatus }: AdminBookingsProps) {
   const [filter, setFilter] = useState<Filter>("proximas");
   const [busyId, setBusyId] = useState<string | null>(null);

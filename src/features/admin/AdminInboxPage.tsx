@@ -19,7 +19,7 @@ const time = (ts: number) =>
     minute: "2-digit",
   });
 
-/** Caixa de entrada dos profissionais: conversas, respostas e anotações internas. */
+
 export default function AdminInboxPage() {
   const { adminToken, user, signOut } = useAuth();
   const navigate = useNavigate();
@@ -36,7 +36,7 @@ export default function AdminInboxPage() {
   const [view, setView] = useState<"conversas" | "assistente" | "anotacoes">("conversas");
   const listRef = useRef<HTMLDivElement>(null);
 
-  /** Sessão vencida ou inválida: volta para o login. */
+
   const handleError = useCallback(
     (caught: unknown) => {
       if (caught instanceof AdminApiError && caught.status === 401) {
@@ -74,7 +74,7 @@ export default function AdminInboxPage() {
     [token, handleError]
   );
 
-  // Lista de conversas: atualiza a cada 5 s.
+
   useEffect(() => {
     const first = window.setTimeout(() => void loadList(), 0);
     const timer = window.setInterval(() => void loadList(), 5000);
@@ -84,7 +84,7 @@ export default function AdminInboxPage() {
     };
   }, [loadList]);
 
-  // Conversa aberta: atualiza a cada 4 s sem apagar o que está sendo digitado nas anotações.
+
   useEffect(() => {
     if (!selectedId) return;
 
@@ -218,7 +218,7 @@ export default function AdminInboxPage() {
           </div>
         ) : (
         <div className="grid gap-5 md:grid-cols-[19rem_minmax(0,1fr)]">
-          {/* Conversas */}
+
           <aside
             aria-label="Conversas"
             className={`rounded-2xl border border-slate-200 bg-white shadow-card ${
@@ -263,7 +263,7 @@ export default function AdminInboxPage() {
             )}
           </aside>
 
-          {/* Conversa aberta */}
+
           <section
             aria-label="Conversa selecionada"
             className={`min-h-[24rem] rounded-2xl border border-slate-200 bg-white shadow-card ${

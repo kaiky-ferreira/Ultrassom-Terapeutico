@@ -7,19 +7,19 @@ import {
 } from "../../lib/accountStore";
 import { useAuth } from "../auth/useAuth";
 
-/** Mais recentes primeiro, em ordem estável (não pula de lugar enquanto se digita). */
+
 const load = (userId: string | undefined) =>
   userId
     ? getNotes(userId).sort((a, b) => b.createdAt.localeCompare(a.createdAt))
     : [];
 
-/** Anotações da pessoa logada, salvas neste navegador. */
+
 export function useNotes() {
   const { user } = useAuth();
   const userId = user?.id;
   const [notes, setNotes] = useState<Note[]>(() => load(userId));
 
-  // Recarrega ao trocar de conta ou quando outra aba altera as anotações.
+
   useEffect(() => {
     const reload = () => setNotes(load(userId));
     reload();

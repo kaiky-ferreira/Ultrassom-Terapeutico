@@ -26,7 +26,7 @@ export type Booking = {
 export type Thread = {
   meta: Conversation;
   messages: SupportMessage[];
-  /** Anotações internas dos profissionais (o visitante nunca as vê). */
+
   notes: string;
 };
 
@@ -39,7 +39,7 @@ export class AdminApiError extends Error {
   }
 }
 
-/** Chama /api/inbox como profissional (token no cabeçalho). */
+
 export async function adminCall<T>(
   token: string,
   body: Record<string, unknown>

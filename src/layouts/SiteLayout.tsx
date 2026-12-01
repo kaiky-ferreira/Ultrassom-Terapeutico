@@ -5,7 +5,7 @@ import ScrollManager from "./ScrollManager";
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 
-/** Estrutura comum às páginas públicas: cabeçalho, conteúdo e rodapé. */
+
 export default function SiteLayout() {
   return (
     <div className="flex min-h-screen flex-col">

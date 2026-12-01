@@ -7,7 +7,7 @@ import { useAuth } from "./useAuth";
 const fieldClass =
   "w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-emerald-500";
 
-/** Redefinição de senha com o código de recuperação recebido no cadastro. */
+
 export default function ForgotPasswordPage() {
   const navigate = useNavigate();
   const { resetPassword } = useAuth();

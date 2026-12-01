@@ -1,7 +1,7 @@
 import { Navigate, Outlet, useLocation } from "react-router";
 import { useAuth } from "./useAuth";
 
-/** Rota privada: quem não está logado é enviado para /entrar e volta depois. */
+
 export default function RequireAuth() {
   const { user, loading } = useAuth();
   const location = useLocation();

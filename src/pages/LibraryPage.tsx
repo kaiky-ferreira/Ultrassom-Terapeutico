@@ -33,7 +33,7 @@ function EmptyState({
   );
 }
 
-/** Área da pessoa logada: artigos favoritos e trechos destacados. */
+
 export default function LibraryPage() {
   const { user } = useAuth();
   const [params, setParams] = useSearchParams();

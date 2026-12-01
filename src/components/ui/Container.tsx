@@ -6,7 +6,7 @@ type ContainerProps = {
   children: ReactNode;
 };
 
-/** Largura máxima e margens laterais padrão das páginas. */
+
 export default function Container({
   as: Component = "div",
   className = "",

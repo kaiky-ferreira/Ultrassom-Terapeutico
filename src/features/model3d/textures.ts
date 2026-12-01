@@ -1,6 +1,6 @@
 import * as THREE from "three";
 
-/** Registra um recurso para ser liberado quando a cena for destruída. */
+
 export type Track = <T extends { dispose: () => void }>(item: T) => T;
 
 export function createCanvas(width: number, height: number) {

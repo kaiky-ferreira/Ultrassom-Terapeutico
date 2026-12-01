@@ -26,8 +26,8 @@ Como publicar: descompacte, entre na pasta e rode `npx vercel --prod` (ou import
 
 O botão de chat funciona em duas camadas, e **nunca fica sem responder**:
 
-1. **IA (opcional)** — o chat chama `POST /api/chat` (`api/chat.ts`), uma função serverless que guarda a chave no servidor. Ela **responde qualquer pergunta** e classifica a fonte de cada resposta (`articles` ou `external`), usando os artigos (`src/data/topics.ts`) como base.
-2. **Buscador gratuito (sempre ativo)** — se não houver chave, a IA falhar ou o limite diário acabar, o próprio navegador responde com os trechos dos artigos mais parecidos com a pergunta (`src/features/chat/localAnswer.ts`). Não usa IA, não gasta nada e não tem limite.
+1. **IA (opcional)** — o chat chama `POST /api/chat` (`api/chat.ts`), uma função serverless que guarda a chave no servidor. Ela responde perguntas relacionadas ao ultrassom terapêutico de forma direta e classifica a fonte (`articles` ou `external`), usando os artigos (`src/data/topics.ts`) como base. Quando não encontra informação confiável, deve dizer isso em vez de completar lacunas com conteúdo aleatório.
+2. **Buscador gratuito (sempre ativo)** — se não houver chave, a IA falhar ou o limite diário acabar, o próprio navegador busca trechos relevantes dos artigos (`src/features/chat/localAnswer.ts`). Não usa IA, não gasta nada e não tem limite. Perguntas sem correspondência clara recebem um aviso de que não foi encontrada resposta.
 
 Como as respostas aparecem:
 
@@ -36,7 +36,7 @@ Como as respostas aparecem:
 
 Pesquisa na web por provedor: **Gemini** (Google Search), **OpenAI** (`web_search`) e **Anthropic** (`web_search`) suportam; **Groq** não (responde sem pesquisa). Se o provedor recusar a pesquisa (cota ou recurso desligado), a função tenta de novo sem ela. Desligue com `CHAT_WEB_SEARCH=off`. A pesquisa tem custo/cota próprios: no Gemini grátis há limite diário de buscas, e na Anthropic é cobrada por busca e precisa estar habilitada no console.
 
-Atenção: como o assistente responde qualquer assunto, perguntas fora do tema também consomem a cota da sua IA. Mantenha `CHAT_DAILY_LIMIT` e `CHAT_GLOBAL_DAILY_LIMIT` baixos.
+O assistente é limitado ao tema de ultrassom terapêutico; perguntas fora dele recebem uma orientação breve e não devem acionar busca na web.
 
 Variáveis de ambiente (Vercel → Settings → Environment Variables, ou `.env.local` no seu computador). Preencha **uma** chave:
 

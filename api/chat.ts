@@ -1,29 +1,29 @@
-/**
- * Função serverless da Vercel: POST /api/chat
- *
- * Guarda a chave da IA no servidor (nunca no navegador). Responde qualquer
- * pergunta de forma curta e simples e informa a FONTE de cada resposta:
- *  - "articles": veio dos artigos do site (com o id do artigo);
- *  - "external": NÃO veio do site. Quando possível, a IA pesquisa na web e a
- *    resposta traz os links consultados (webSources).
- *
- * O provedor é escolhido pelas variáveis de ambiente (nesta ordem):
- *   GEMINI_API_KEY     → Google Gemini (pesquisa na web: Google Search)
- *   OPENAI_API_KEY     → OpenAI (pesquisa na web: ferramenta web_search; OPENAI_MODEL, padrão gpt-4o-mini)
- *   GROQ_API_KEY       → Groq, modelos Llama (sem pesquisa na web neste projeto)
- *   ANTHROPIC_API_KEY  → Anthropic Claude (pesquisa na web: web_search)
- * Para forçar um deles: AI_PROVIDER=gemini | groq | anthropic.
- *
- * Opcionais:
- *   CHAT_WEB_SEARCH=off          desliga a pesquisa na web (padrão: ligada)
- *   GEMINI_MODEL (gemini-flash-lite-latest) · GROQ_MODEL (llama-3.1-8b-instant)
- *   ANTHROPIC_MODEL (claude-haiku-5-5) · ANTHROPIC_WEB_SEARCH_TOOL (web_search_20250305)
- *   CHAT_MAX_TOKENS (260) · CHAT_DAILY_LIMIT (10 por visitante)
- *   CHAT_GLOBAL_DAILY_LIMIT (300 no site todo)
- *
- * Se esta função falhar ou não estiver configurada, o site responde sozinho
- * com trechos dos artigos (veja src/features/chat/localAnswer.ts).
- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 import { topics } from "../src/data/topics.ts";
 import { env } from "./_env.ts";
 
@@ -33,11 +33,11 @@ const GLOBAL_DAILY_LIMIT = Number(env("CHAT_GLOBAL_DAILY_LIMIT")) || 300;
 const webSearchEnabled = () =>
   (env("CHAT_WEB_SEARCH") || "on").toLowerCase() !== "off";
 
-const MAX_HISTORY = 6; // só as últimas mensagens vão para a IA
+const MAX_HISTORY = 6;
 const MAX_MESSAGE_CHARS = 500;
 const MAX_WEB_SOURCES = 4;
 
-// Base de conhecimento: o texto completo dos artigos (src/data/topics.ts).
+
 const knowledge = topics
   .map((topic) => {
     const sections = topic.content
@@ -49,16 +49,11 @@ const knowledge = topics
         ].join("\n")
       )
       .join("\n");
-    const checks = (topic.selfChecks ?? [])
-      .map((check) => `P: ${check.question}\nR: ${check.answer}`)
-      .join("\n");
-
     return [
       `## Artigo [id: ${topic.id}]: ${topic.title}`,
       topic.summary,
       sections,
       topic.note ? `Atenção: ${topic.note}` : "",
-      checks ? `Perguntas e respostas do artigo:\n${checks}` : "",
     ]
       .filter(Boolean)
       .join("\n");
@@ -67,14 +62,17 @@ const knowledge = topics
 
 function systemText(web: boolean) {
   const outside = web
-    ? "- Se os artigos NÃO respondem, PESQUISE NA WEB e responda com base nos resultados encontrados, sem afirmar que isso está no site. Só pesquise nesse caso."
-    : "- Se os artigos NÃO respondem, responda com seu conhecimento geral, sem afirmar que isso está no site.";
+    ? "- Se os artigos NÃO respondem, mas a pergunta está no escopo, PESQUISE NA WEB e responda com base em fontes confiáveis, sem afirmar que isso está no site. Só pesquise nesse caso."
+    : "- Se os artigos NÃO respondem, mas a pergunta está no escopo, use conhecimento geral apenas quando tiver segurança; caso contrário, diga que não encontrou a informação. Não afirme que isso está no site.";
 
-  return `Você é o assistente de um site de estudo sobre ultrassom terapêutico. Responda qualquer pergunta, em português, com palavras simples.
+  return `Você é o assistente de um site de estudo sobre ultrassom terapêutico. Responda em português, com palavras simples, de forma direta e específica ao que foi perguntado.
+
+ESCOPO: responda somente perguntas relacionadas ao ultrassom terapêutico, sua história, física, aplicação, segurança ou evidências. Para perguntas sem relação com esse tema, diga brevemente que só pode ajudar com ultrassom terapêutico. Não use pesquisa na web para perguntas fora do escopo.
 
 Primeiro decida de onde vem a resposta:
-- Se os artigos abaixo respondem à pergunta, use SOMENTE o conteúdo deles (não complete lacunas com conhecimento externo e não pesquise na web).
+- Se os artigos abaixo respondem à pergunta, responda diretamente usando SOMENTE o conteúdo deles (não complete lacunas com conhecimento externo e não pesquise na web). Não copie trechos aleatórios nem despeje texto do artigo; sintetize apenas a informação que responde à pergunta.
 ${outside}
+- Se nem os artigos nem uma pesquisa confiável respondem à pergunta, diga claramente que não encontrou a informação. Não invente nem substitua por fatos apenas tangenciais.
 
 Responda SEMPRE neste formato exato, sem mais nada:
 FONTE: ARTIGOS ou EXTERNA
@@ -83,26 +81,26 @@ RESUMO: <um breve parágrafo, no máximo 3 frases curtas>
 
 Mesmo quando pesquisar, mantenha o formato acima e o RESUMO em no máximo 3 frases curtas, em um único parágrafo, sem links, sem markdown e sem listas (as fontes são mostradas à parte).
 
-Regras: nunca indique dose, parâmetros nem protocolo para uma pessoa (diga que isso é decisão de um fisioterapeuta e do manual do equipamento). Em temas de saúde fora dos artigos, lembre de procurar um profissional.
+Regras: nunca indique dose, parâmetros nem protocolo para uma pessoa (diga que isso é decisão de um fisioterapeuta e do manual do equipamento). Em temas de saúde fora dos artigos, lembre de procurar um profissional. Se perguntarem pela origem/invenção histórica, responda a pessoa ou marco histórico específico, se houver fonte confiável; não liste conceitos gerais do aparelho como substituto.
 
 ARTIGOS:
 ${knowledge}`;
 }
 
-// ---- Leitura da resposta da IA -------------------------------------------------
+
 type Source = "articles" | "external";
 const topicIds = new Set(topics.map((topic) => topic.id));
 
-/**
- * Lê o formato FONTE/ARTIGO/RESUMO. Se algo vier fora do padrão, trata a
- * resposta como EXTERNA: é o lado seguro (mostra o aviso de fonte externa).
- */
+
+
+
+
 function parseAnswer(raw: string): { text: string; source: Source; articleId?: string } {
   const source = /FONTE:\s*(ARTIGOS|EXTERNA)/i.exec(raw)?.[1]?.toUpperCase();
   const articleId = /ARTIGO:\s*\[?([a-z0-9-]+)\]?/i.exec(raw)?.[1]?.toLowerCase();
   const summary = /RESUMO:\s*([\s\S]+)/i.exec(raw)?.[1]?.trim();
 
-  // Sem o marcador RESUMO, descarta só as linhas de cabeçalho.
+
   const text =
     summary ??
     raw
@@ -117,9 +115,9 @@ function parseAnswer(raw: string): { text: string; source: Source; articleId?: s
   return { text, source: "external" };
 }
 
-// ---- Trava contra rótulo errado ------------------------------------------------
-// A IA pode marcar como "ARTIGOS" uma resposta que não veio deles. Por isso o
-// servidor confere: a resposta precisa ter vocabulário em comum com o artigo.
+
+
+
 const words = (text: string) =>
   (
     text
@@ -131,7 +129,7 @@ const words = (text: string) =>
 
 const articleWords = new Map<string, Set<string>>();
 
-/** Parte das palavras da resposta que também existem no artigo (0 a 1). */
+
 function articleOverlap(text: string, articleId: string) {
   let vocabulary = articleWords.get(articleId);
 
@@ -147,7 +145,6 @@ function articleOverlap(text: string, articleId: string) {
             ...(section.paragraphs ?? []),
             ...(section.points ?? []),
           ]),
-          ...(topic.selfChecks ?? []).flatMap((check) => [check.question, check.answer]),
         ].join(" ")
       : "";
     vocabulary = new Set(words(full));
@@ -162,10 +159,10 @@ function articleOverlap(text: string, articleId: string) {
 
 const MIN_OVERLAP = 0.45;
 
-/**
- * Confere o rótulo "ARTIGOS": devolve o artigo que mais combina com a resposta
- * (preferindo o que a IA citou, se estiver quase empatado) ou null se nenhum combina.
- */
+
+
+
+
 function matchArticle(text: string, claimedId: string) {
   const scored = topics
     .map((topic) => ({ id: topic.id, score: articleOverlap(text, topic.id) }))
@@ -177,14 +174,14 @@ function matchArticle(text: string, claimedId: string) {
   return claimed && claimed.score >= best.score - 0.05 ? claimed.id : best.id;
 }
 
-/**
- * Deixa o texto como um breve parágrafo: tira links/markdown colocados pela IA
- * (as fontes vão separadas, em webSources) e limita a 4 frases.
- */
+
+
+
+
 function tidy(text: string) {
   const clean = text
-    .replace(/\(\s*\[[^\]]*\]\(https?:\/\/[^)\s]+\)\s*\)/g, "") // ([site](url))
-    .replace(/\[([^\]]+)\]\(https?:\/\/[^)\s]+\)/g, "$1") // [texto](url)
+    .replace(/\(\s*\[[^\]]*\]\(https?:\/\/[^)\s]+\)\s*\)/g, "")
+    .replace(/\[([^\]]+)\]\(https?:\/\/[^)\s]+\)/g, "$1")
     .replace(/\*\*|__/g, "")
     .replace(/\s+/g, " ")
     .trim();
@@ -193,9 +190,9 @@ function tidy(text: string) {
   return sentences.slice(0, 4).join("").trim();
 }
 
-// ---- Limite diário -----------------------------------------------------------
-// Fica na memória da função: em serverless é "melhor esforço" (zera quando a
-// função reinicia). Para limite exato, use Vercel KV/Upstash.
+
+
+
 const usage = new Map<string, number>();
 let usageDay = "";
 let globalCount = 0;
@@ -217,7 +214,7 @@ function consume(visitor: string) {
   return DAILY_LIMIT - used - 1;
 }
 
-// ---- Validação do pedido -------------------------------------------------------
+
 type ChatMessage = { role: "user" | "assistant"; content: string };
 
 function parseMessages(body: unknown): ChatMessage[] | null {
@@ -234,17 +231,17 @@ function parseMessages(body: unknown): ChatMessage[] | null {
     if (text) messages.push({ role, content: text });
   }
 
-  // As APIs exigem começar por "user" e terminar em "user".
+
   while (messages.length && messages[0].role !== "user") messages.shift();
   return messages.length && messages[messages.length - 1].role === "user"
     ? messages
     : null;
 }
 
-// ---- Fontes da web ------------------------------------------------------------------
+
 type WebSource = { title: string; url: string };
 
-/** Mantém só links http(s), sem repetição, no máximo MAX_WEB_SOURCES. */
+
 function cleanSources(list: { title?: string; url?: string }[]): WebSource[] {
   const seen = new Set<string>();
   const result: WebSource[] = [];
@@ -252,7 +249,7 @@ function cleanSources(list: { title?: string; url?: string }[]): WebSource[] {
   for (const item of list) {
     try {
       const url = new URL(String(item.url));
-      // Remove parâmetros de rastreamento (utm_source=openai etc.).
+
       [...url.searchParams.keys()]
         .filter((key) => key.startsWith("utm_"))
         .forEach((key) => url.searchParams.delete(key));
@@ -260,7 +257,7 @@ function cleanSources(list: { title?: string; url?: string }[]): WebSource[] {
       seen.add(url.href);
       result.push({ title: (item.title || url.hostname).slice(0, 120), url: url.href });
     } catch {
-      // URL inválida: ignora.
+
     }
     if (result.length === MAX_WEB_SOURCES) break;
   }
@@ -268,7 +265,7 @@ function cleanSources(list: { title?: string; url?: string }[]): WebSource[] {
   return result;
 }
 
-// ---- Provedores ------------------------------------------------------------------
+
 type Provider = "gemini" | "openai" | "groq" | "anthropic";
 type Answer = { text: string; sources: WebSource[] };
 type Ask = (apiKey: string, messages: ChatMessage[], web: boolean) => Promise<Answer>;
@@ -298,7 +295,7 @@ async function postJson(url: string, headers: Record<string, string>, body: unkn
     body: JSON.stringify(body),
   });
   if (!response.ok) throw new Error(`Provedor respondeu ${response.status}`);
-  return response.json() as Promise<any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+  return response.json() as Promise<any>;
 }
 
 const askGemini: Ask = async (apiKey, messages, web) => {
@@ -315,9 +312,9 @@ const askGemini: Ask = async (apiKey, messages, web) => {
         role: message.role === "assistant" ? "model" : "user",
         parts: [{ text: message.content }],
       })),
-      // Pesquisa do Google: a IA só a usa se os artigos não responderem.
+
       ...(web ? { tools: [{ google_search: {} }] } : {}),
-      // Alguns modelos Gemini gastam parte do limite "pensando"; a folga evita respostas cortadas.
+
       generationConfig: { maxOutputTokens: MAX_TOKENS * 3, temperature: 0 },
     }
   );
@@ -343,10 +340,10 @@ const askOpenAI: Ask = async (apiKey, messages, web) => {
       model: env("OPENAI_MODEL") || "gpt-4o-mini",
       instructions: systemText(web),
       input: messages.map((message) => ({ role: message.role, content: message.content })),
-      // Pesquisa na web: a IA só a usa se os artigos não responderem.
+
       ...(web ? { tools: [{ type: env("OPENAI_WEB_SEARCH_TOOL") || "web_search" }] } : {}),
-      // Folga para modelos que "pensam" antes de responder; não envia temperature
-      // porque alguns modelos novos não aceitam esse parâmetro.
+
+
       max_output_tokens: Math.max(MAX_TOKENS * 2, 400),
     }
   );
@@ -402,7 +399,7 @@ const askAnthropic: Ask = async (apiKey, messages, web) => {
       model: env("ANTHROPIC_MODEL") || "claude-haiku-5-5",
       max_tokens: MAX_TOKENS,
       temperature: 0,
-      // O texto dos artigos é igual em todo pedido: marcado para cache de prompt.
+
       system: [
         { type: "text", text: systemText(web), cache_control: { type: "ephemeral" } },
       ],
@@ -453,7 +450,7 @@ const providers: Record<Provider, Ask> = {
   anthropic: askAnthropic,
 };
 
-/** Tenta com pesquisa na web; se o provedor recusar (cota, recurso desligado), tenta sem. */
+
 async function ask(provider: Provider, apiKey: string, messages: ChatMessage[]) {
   const run = providers[provider];
 
@@ -461,7 +458,7 @@ async function ask(provider: Provider, apiKey: string, messages: ChatMessage[]) 
     try {
       return await run(apiKey, messages, true);
     } catch {
-      // Continua sem a pesquisa.
+
     }
   }
   return run(apiKey, messages, false);
@@ -505,7 +502,7 @@ export async function POST(request: Request) {
 
     if (!text) return json({ error: "Não consegui responder agora." }, 502);
 
-    // "Dos artigos" só vale se a IA NÃO pesquisou na web e o texto bate com o artigo.
+
     const matched =
       parsed.source === "articles" && parsed.articleId && answer.sources.length === 0
         ? matchArticle(text, parsed.articleId)
@@ -517,7 +514,7 @@ export async function POST(request: Request) {
       reply: text,
       source,
       articleId,
-      // Links só fazem sentido para respostas de fora dos artigos.
+
       webSources: source === "external" ? answer.sources : [],
       remaining,
       provider: selected.provider,

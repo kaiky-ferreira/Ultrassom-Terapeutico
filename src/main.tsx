@@ -10,7 +10,7 @@ import ToastProvider from "./features/feedback/ToastProvider";
 import FavoritesProvider from "./features/favorites/FavoritesProvider";
 import HighlightsProvider from "./features/highlights/HighlightsProvider";
 
-// Ordem importa: favoritos e destaques dependem de login e de avisos (toast).
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>

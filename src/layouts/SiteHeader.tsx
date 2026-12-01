@@ -108,7 +108,7 @@ export default function SiteHeader() {
       {menuOpen && (
         <div
           id="mobile-menu"
-          // Qualquer link ou botão do menu fecha o painel.
+
           onClick={() => setMenuOpen(false)}
           className="border-t border-slate-200 bg-white px-5 pb-5 pt-3 lg:hidden"
         >

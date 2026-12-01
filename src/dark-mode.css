@@ -1,11 +1,11 @@
-/*
- * Modo escuro. Gerado a partir da paleta do Tailwind: cada tom claro vira o tom
- * escuro "espelhado" (50 <-> 950, 100 <-> 900...). As telas usam as mesmas
- * classes de sempre; basta a classe "dark" no <html> (botão de acessibilidade).
- *
- * .scheme-fixed mantém as cores originais dentro de áreas que devem continuar
- * como são nos dois modos (rodapé, faixas coloridas, fotos com texto por cima).
- */
+
+
+
+
+
+
+
+
 :root.dark {
   color-scheme: dark;
   --color-white: #101c1e;
@@ -240,12 +240,12 @@
   --color-yellow-950: oklch(28.6% 0.066 53.813);
 }
 
-/* Texto sobre o amarelo do destaque continua escuro nos dois modos. */
+
 :root.dark mark {
   --color-slate-950: oklch(12.9% 0.042 264.695);
 }
 
-/* Fotos e diagramas com fundo claro ficam menos ofuscantes. */
+
 :root.dark img {
   filter: brightness(0.9) contrast(1.02);
 }

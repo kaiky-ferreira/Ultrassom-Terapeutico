@@ -15,7 +15,7 @@ function woodFloorTexture() {
     ctx.fillStyle = `rgb(${shade + 22}, ${shade - 8}, ${shade - 52})`;
     ctx.fillRect(0, row * plankHeight, 1024, plankHeight);
 
-    // Emendas deslocadas e veios sutis.
+
     const offset = (row % 2) * 256 + row * 40;
     for (let x = -offset; x < 1024; x += 512) {
       ctx.fillStyle = "rgba(60, 38, 20, 0.35)";
@@ -47,7 +47,7 @@ function signTexture() {
   ctx.lineWidth = 10;
   ctx.strokeRect(10, 10, 880, 200);
 
-  // Ícone de ondas sonoras.
+
   ctx.strokeStyle = "#1e7f78";
   ctx.lineWidth = 12;
   ctx.lineCap = "round";
@@ -91,7 +91,7 @@ function posterTexture() {
   ctx.lineWidth = 3;
   ctx.strokeStyle = edge;
   ctx.fillStyle = bone;
-  // Fêmur
+
   ctx.beginPath();
   ctx.roundRect(172, 130, 76, 190, 26);
   ctx.fill();
@@ -101,7 +101,7 @@ function posterTexture() {
   ctx.ellipse(232, 330, 40, 34, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.stroke();
-  // Tíbia e fíbula
+
   ctx.beginPath();
   ctx.roundRect(176, 378, 68, 160, 22);
   ctx.fill();
@@ -110,7 +110,7 @@ function posterTexture() {
   ctx.roundRect(256, 392, 24, 146, 12);
   ctx.fill();
   ctx.stroke();
-  // Patela
+
   ctx.fillStyle = "#f4ead6";
   ctx.beginPath();
   ctx.ellipse(210, 360, 22, 26, 0, 0, Math.PI * 2);
@@ -157,7 +157,7 @@ function skyTexture() {
   return toTexture(canvas);
 }
 
-/** Sala da clínica: piso, paredes, janela, placa, pôster, armário, planta e banco. */
+
 export function buildClinicRoom(track: Track) {
   const room = new THREE.Group();
 
@@ -173,7 +173,7 @@ export function buildClinicRoom(track: Track) {
     return mesh;
   };
 
-  // Piso
+
   const floor = addMesh(
     new THREE.PlaneGeometry(2 * WALL_X, 7),
     new THREE.MeshStandardMaterial({ map: track(woodFloorTexture()), roughness: 0.55 }),
@@ -181,7 +181,7 @@ export function buildClinicRoom(track: Track) {
   );
   floor.rotation.x = -Math.PI / 2;
 
-  // Paredes
+
   const wallMaterial = new THREE.MeshStandardMaterial({ color: 0xeef6f5, roughness: 0.95 });
   addMesh(
     new THREE.PlaneGeometry(2 * WALL_X, WALL_HEIGHT),
@@ -201,7 +201,7 @@ export function buildClinicRoom(track: Track) {
   );
   rightWall.rotation.y = -Math.PI / 2;
 
-  // Faixa colorida na parte de baixo da parede e rodapé
+
   const wainscot = new THREE.MeshStandardMaterial({ color: 0xa9d6cf, roughness: 0.8 });
   addMesh(new THREE.BoxGeometry(2 * WALL_X, 0.95, 0.03), wainscot, [0, 0.475, BACK_Z + 0.015]);
   addMesh(
@@ -220,7 +220,7 @@ export function buildClinicRoom(track: Track) {
     [WALL_X - 0.015, 0.475, 0.9]
   );
 
-  // Janela com vista para o céu
+
   const frameMaterial = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 });
   const windowGroup = new THREE.Group();
   windowGroup.position.set(1.9, 1.55, BACK_Z + 0.02);
@@ -239,14 +239,14 @@ export function buildClinicRoom(track: Track) {
   addMesh(new THREE.BoxGeometry(1.2, 0.03, 0.04), frameMaterial, [0, 0.05, 0.03], windowGroup);
   addMesh(new THREE.BoxGeometry(1.45, 0.05, 0.16), frameMaterial, [0, -0.58, 0.07], windowGroup);
 
-  // Placa da clínica
+
   addMesh(
     new THREE.PlaneGeometry(1.5, 0.37),
     new THREE.MeshStandardMaterial({ map: track(signTexture()), roughness: 0.6 }),
     [-0.75, 2.1, BACK_Z + 0.015]
   );
 
-  // Pôster de anatomia, com moldura
+
   addMesh(
     new THREE.PlaneGeometry(0.62, 0.86),
     new THREE.MeshStandardMaterial({ map: track(posterTexture()), roughness: 0.7 }),
@@ -258,7 +258,7 @@ export function buildClinicRoom(track: Track) {
     [-2.35, 1.5, BACK_Z + 0.012]
   );
 
-  // Armário com gavetas
+
   const cabinet = new THREE.Group();
   cabinet.position.set(2.65, 0, BACK_Z + 0.3);
   room.add(cabinet);
@@ -278,7 +278,7 @@ export function buildClinicRoom(track: Track) {
     addMesh(new THREE.BoxGeometry(0.26, 0.02, 0.02), handleMaterial, [0, y, 0.262], cabinet);
   });
 
-  // Toalhas dobradas sobre o armário
+
   const towelColors = [0xffffff, 0xcfe9e5, 0xffffff];
   towelColors.forEach((color, index) => {
     addMesh(
@@ -289,7 +289,7 @@ export function buildClinicRoom(track: Track) {
     );
   });
 
-  // Planta
+
   const plant = new THREE.Group();
   plant.position.set(0.32, 0.88, -0.02);
   cabinet.add(plant);
@@ -315,7 +315,7 @@ export function buildClinicRoom(track: Track) {
     plant.add(pivot);
   }
 
-  // Banco com rodinhas
+
   const stool = new THREE.Group();
   stool.position.set(-2.1, 0, -0.9);
   room.add(stool);

@@ -2,21 +2,21 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 
-// Variáveis que este plugin colocou em process.env (para refazer a leitura a cada reinício).
-// Fica no globalThis porque o Vite recarrega este arquivo ao reiniciar e perderia uma variável local.
+
+
 const store = globalThis as unknown as { __localApiKeys?: Set<string> }
 const appliedKeys = (store.__localApiKeys ??= new Set<string>())
 
-/**
- * Em desenvolvimento (`npm run dev`), executa as funções da pasta `api/` (chat e
- * mensagens) localmente, como a Vercel faz em produção. As variáveis vêm do
- * arquivo `.env.local` (ele não é enviado para o navegador nem para o Git).
- */
+
+
+
+
+
 function localApi(): Plugin {
   return {
     name: 'local-api',
     configureServer(server) {
-      // Esquece o que foi lido antes: assim, valores alterados depois no .env.local valem.
+
       for (const key of appliedKeys) delete process.env[key]
       appliedKeys.clear()
 
@@ -31,7 +31,7 @@ function localApi(): Plugin {
         }
       }
 
-      // Sem banco configurado, as mensagens ficam na memória do servidor local (só para testes).
+
       if (!process.env.UPSTASH_REDIS_REST_URL && !process.env.INBOX_STORE) {
         process.env.INBOX_STORE = 'memory'
         appliedKeys.add('INBOX_STORE')
@@ -80,7 +80,7 @@ function localApi(): Plugin {
   }
 }
 
-// https://vite.dev/config/
+
 export default defineConfig({
   plugins: [react(), tailwindcss(), localApi()],
 })

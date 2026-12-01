@@ -18,12 +18,12 @@ export type ViewName = "clinica" | "aparelho" | "transdutor";
 export type SceneController = {
   setDevice: (state: DeviceState) => void;
   setView: (view: ViewName) => void;
-  /** Progresso da rolagem da página, de 0 a 1. */
+
   setScroll: (progress: number) => void;
-  /** Posição do mouse, de -1 a 1 em cada eixo. */
+
   setPointer: (x: number, y: number) => void;
   resize: (width: number, height: number) => void;
-  /** Liga/desliga o laço de animação (ex.: quando fora da tela). */
+
   setActive: (active: boolean) => void;
   dispose: () => void;
 };
@@ -50,7 +50,7 @@ export function createClinicScene(
   canvas: HTMLCanvasElement,
   options: { reducedMotion: boolean; onPress: (id: ButtonId) => void }
 ): SceneController {
-  // Lança erro se o navegador não tiver WebGL; o chamador usa uma imagem no lugar.
+
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: true,
@@ -71,7 +71,7 @@ export function createClinicScene(
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xdce8e8);
 
-  // Reflexos suaves nos materiais (plástico, metal, verniz).
+
   const pmrem = new THREE.PMREMGenerator(renderer);
   const environment = pmrem.fromScene(new RoomEnvironment(), 0.04);
   scene.environment = environment.texture;
@@ -79,7 +79,7 @@ export function createClinicScene(
 
   const camera = new THREE.PerspectiveCamera(36, 1, 0.05, 40);
 
-  // ---- Luzes ---------------------------------------------------------------
+
   scene.add(new THREE.HemisphereLight(0xffffff, 0xb9c9c8, 0.7));
   const key = new THREE.DirectionalLight(0xfff3e2, 2.3);
   key.position.set(2.5, 4, 3);
@@ -98,7 +98,7 @@ export function createClinicScene(
   windowLight.position.set(2, 2.5, -3);
   scene.add(windowLight);
 
-  // ---- Objetos ---------------------------------------------------------------
+
   scene.add(buildClinicRoom(track));
 
   const patient = buildPatientTable(track);
@@ -106,7 +106,7 @@ export function createClinicScene(
 
   const unit = buildUltrasoundUnit(track);
   unit.group.position.copy(DEVICE_POSITION);
-  unit.group.rotation.y = -0.4; // virado para a maca e para a câmera
+  unit.group.rotation.y = -0.4;
   scene.add(unit.group);
   unit.group.updateMatrixWorld(true);
   const connectorWorld = new THREE.Vector3();
@@ -116,7 +116,7 @@ export function createClinicScene(
   transducer.position.copy(KNEE_TOP);
   scene.add(transducer);
 
-  // Cabo: refeito a cada movimento do transdutor para continuar ligado ao aparelho.
+
   const cableMaterial = track(new THREE.MeshStandardMaterial({ color: 0x1f2528, roughness: 0.6 }));
   const cable = new THREE.Mesh(new THREE.BufferGeometry(), cableMaterial);
   cable.castShadow = true;
@@ -139,7 +139,7 @@ export function createClinicScene(
     cable.geometry = new THREE.TubeGeometry(curve, 56, 0.011, 8);
   };
 
-  // Ondas que saem da face do transdutor
+
   const waveGeometry = track(new THREE.RingGeometry(0.022, 0.043, 40));
   waveGeometry.rotateX(-Math.PI / 2);
   const waves = Array.from({ length: RING_COUNT }, () => {
@@ -167,7 +167,7 @@ export function createClinicScene(
     }
   });
 
-  // ---- Estado da animação --------------------------------------------------
+
   let device: DeviceState = initialDeviceState;
   let hovered: ButtonId | null = null;
   let scrollProgress = 0;
@@ -231,7 +231,7 @@ export function createClinicScene(
     const intensity = device.intensityTenths / 10;
     const averaged = averageIntensity(device);
 
-    // Transdutor varre a pele enquanto emite; o gel aparece e some suavemente.
+
     emission += ((emitting ? 1 : 0) - emission) * Math.min(1, dt * 6);
     sweep += ((emitting && !options.reducedMotion ? 1 : 0) - sweep) * Math.min(1, dt * 3);
     gelAmount += ((device.gel ? 1 : 0) - gelAmount) * Math.min(1, dt * 6);
@@ -246,12 +246,12 @@ export function createClinicScene(
     patient.gel.visible = gelAmount > 0.03;
     patient.gel.scale.set(1.3 * gelAmount, 0.22 * gelAmount, 1.3 * gelAmount);
 
-    // Modo pulsado: a emissão liga e desliga conforme o ciclo de trabalho.
+
     const pulseTarget =
       device.mode === "pulsed" && (time % 1.4) >= 1.4 * (device.duty / 100) ? 0 : 1;
     pulseGate += (pulseTarget - pulseGate) * Math.min(1, dt * 20);
 
-    // 3 MHz é absorvido mais perto da superfície; sem gel a onda é refletida.
+
     const depthGoal = !device.gel ? 0.02 : device.frequency === 1 ? 0.14 : 0.06;
     const spacingGoal = device.frequency === 1 ? 0.028 : 0.014;
     depth += (depthGoal - depth) * Math.min(1, dt * 6);
@@ -275,7 +275,7 @@ export function createClinicScene(
       material.opacity = Math.pow(1 - progress, 1.3) * strength * 0.9;
     });
 
-    // Aquecimento: sobe com a intensidade média e esfria ao parar.
+
     const effective = averaged * (device.frequency === 3 ? 1.25 : 1) * (device.gel ? 1 : 0.3);
     heat = clamp(heat + dt * (emitting ? effective * 0.12 : -0.14), 0, 1);
     const heatMaterial = patient.heat.material as THREE.MeshBasicMaterial;
@@ -302,7 +302,7 @@ export function createClinicScene(
     frame = undefined;
   };
 
-  // ---- Mouse e toque: clicar nos botões do aparelho e arrastar para girar -----
+
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
 

@@ -1,4 +1,4 @@
-/** Estado e regras do aparelho de ultrassom simulado (sem nenhuma dependência de 3D). */
+
 
 export type Frequency = 1 | 3;
 export type Mode = "continuous" | "pulsed";
@@ -8,19 +8,19 @@ export type DeviceState = {
   power: boolean;
   frequency: Frequency;
   mode: Mode;
-  /** Ciclo de trabalho (%), usado no modo pulsado. */
+
   duty: Duty;
-  /** Intensidade em décimos de W/cm² (10 = 1,0 W/cm²). */
+
   intensityTenths: number;
   minutes: number;
-  /** Segundos que faltam para terminar a aplicação. */
+
   remaining: number;
   running: boolean;
-  /** Gel de acoplamento aplicado entre o cabeçote e a pele. */
+
   gel: boolean;
 };
 
-/** Cada botão físico do painel (e cada controle da tela) usa um destes ids. */
+
 export type ButtonId =
   | "power"
   | "f1"
@@ -73,7 +73,7 @@ export function deviceReducer(
       : { ...state, power: true, remaining: state.minutes * 60 };
   }
 
-  // Com o aparelho desligado, nenhum outro botão responde.
+
   if (!state.power) return state;
 
   switch (action) {
@@ -135,13 +135,13 @@ export function formatTime(totalSeconds: number) {
   return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 }
 
-/** Intensidade média no tempo (W/cm²): a pausa do modo pulsado reduz a média. */
+
 export function averageIntensity(state: DeviceState) {
   const factor = state.mode === "pulsed" ? state.duty / 100 : 1;
   return (state.intensityTenths / 10) * factor;
 }
 
-/** Frase curta que explica o que o estado atual significa. */
+
 export function describeState(state: DeviceState): string {
   if (!state.power) return "Aparelho desligado. Toque em Liga para começar.";
 

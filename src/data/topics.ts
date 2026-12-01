@@ -508,8 +508,8 @@ export const topics: Topic[] = [
   },
 ];
 
-// Versões resumidas solicitadas para consulta rápida, preparadas a partir dos
-// dois materiais enviados. As referências e recursos originais continuam ligados.
+
+
 const summaries: Record<string, TopicContent[]> = {
   introducao: [
     { id: "conceito-ust", heading: "O que é e como funciona", paragraphs: ["O ultrassom terapêutico transmite ondas sonoras de alta frequência aos tecidos. O cristal piezoelétrico do cabeçote converte energia elétrica em vibrações; o gel facilita a transmissão entre o aplicador e a pele, enquanto o ar dificulta o acoplamento.", "Ao atravessar os tecidos, a energia pode ser absorvida, refletida ou dispersada. A absorção pode produzir calor, e os efeitos mecânicos estão ligados às vibrações e à movimentação de fluidos."] },

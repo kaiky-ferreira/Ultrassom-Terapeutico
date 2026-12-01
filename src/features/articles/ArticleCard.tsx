@@ -9,7 +9,7 @@ import {
   getTopicNumber,
 } from "./utils";
 
-/** Cartão da listagem: capa, título e um pequeno trecho que leva ao artigo inteiro. */
+
 export default function ArticleCard({ topic }: { topic: Topic }) {
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card transition duration-300 hover:-translate-y-1 hover:border-brand-300 hover:shadow-card-hover motion-reduce:transition-none motion-reduce:hover:translate-y-0">
@@ -31,7 +31,7 @@ export default function ArticleCard({ topic }: { topic: Topic }) {
         </div>
 
         <h3 className="font-display text-xl font-semibold leading-snug text-slate-950">
-          {/* O link cobre o cartão inteiro; o coração fica acima dele (z-10). */}
+
           <Link
             to={articlePath(topic.id)}
             className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-offset-[-3px]"

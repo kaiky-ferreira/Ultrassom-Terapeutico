@@ -1,7 +1,7 @@
 import Container from "../../components/ui/Container";
 import NotesManager from "./NotesManager";
 
-/** Todas as anotações da pessoa, com busca e filtro por artigo. */
+
 export default function NotesPage() {
   return (
     <>

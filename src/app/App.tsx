@@ -16,14 +16,14 @@ import AssistantPage from "../pages/AssistantPage";
 import SafetyPage from "../pages/SafetyPage";
 import ModesPage from "../pages/ModesPage";
 
-/**
- * Mapa de rotas do site. Para criar uma nova página, adicione uma <Route>
- * dentro do SiteLayout (com cabeçalho/rodapé) ou fora dele (tela cheia).
- */
+
+
+
+
 export default function App() {
   return (
     <Routes>
-      {/* Páginas com cabeçalho e rodapé */}
+
       <Route element={<SiteLayout />}>
         <Route index element={<HomePage />} />
         <Route path="artigos" element={<ArticlesPage />} />
@@ -33,12 +33,12 @@ export default function App() {
         <Route path="seguranca" element={<SafetyPage />} />
         <Route path="modos" element={<ModesPage />} />
 
-        {/* Páginas que exigem login */}
+
         <Route element={<RequireAuth />}>
           <Route path="minha-area" element={<LibraryPage />} />
         </Route>
 
-        {/* Área dos profissionais (login validado pelo servidor) */}
+
         <Route element={<RequireAdmin />}>
           <Route path="profissional" element={<AdminInboxPage />} />
         </Route>
@@ -46,7 +46,7 @@ export default function App() {
         <Route path="*" element={<NotFoundPage />} />
       </Route>
 
-      {/* Telas de conta, em tela cheia */}
+
       <Route path="entrar" element={<LoginPage />} />
       <Route path="recuperar-senha" element={<ForgotPasswordPage />} />
       <Route path="profissional/entrar" element={<AdminLoginPage />} />

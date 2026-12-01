@@ -1,10 +1,10 @@
 import { lazy, Suspense, useCallback, useState } from "react";
 import { heroImage } from "../articles/covers";
 
-// O código do 3D (three.js) só é baixado quando a landing é aberta.
+
 const UltrasoundModel3D = lazy(() => import("./UltrasoundModel3D"));
 
-/** Foto usada enquanto o 3D carrega ou quando o navegador não suporta WebGL. */
+
 function StaticFallback() {
   return (
     <div className="overflow-hidden rounded-[2rem] border-8 border-white bg-white shadow-card-hover">

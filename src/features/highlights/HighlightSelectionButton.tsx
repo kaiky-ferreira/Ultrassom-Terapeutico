@@ -9,7 +9,7 @@ type PendingHighlight = {
   placement: "above" | "below";
 };
 
-/** Elemento que delimita o texto de um artigo onde destaques são permitidos. */
+
 const SCOPE_SELECTOR = "[data-highlight-scope]";
 const BLOCK_SELECTOR = "[data-highlight-block-id]";
 
@@ -18,10 +18,10 @@ function findClosest(node: Node, selector: string) {
   return element?.closest<HTMLElement>(selector) ?? null;
 }
 
-/**
- * Botão flutuante que aparece ao selecionar um trecho do artigo e salva a
- * seleção em "Meus destaques". Só funciona para pessoas logadas.
- */
+
+
+
+
 export default function HighlightSelectionButton() {
   const { highlights, enabled, loading, saving, save } = useHighlights();
   const [pending, setPending] = useState<PendingHighlight | null>(null);
@@ -39,7 +39,7 @@ export default function HighlightSelectionButton() {
     const endBlock = findClosest(range.endContainer, BLOCK_SELECTOR);
     const scope = startBlock?.closest<HTMLElement>(SCOPE_SELECTOR);
 
-    // A seleção precisa começar e terminar dentro do mesmo artigo.
+
     if (
       !startBlock ||
       !endBlock ||
@@ -177,7 +177,7 @@ export default function HighlightSelectionButton() {
   return (
     <button
       type="button"
-      // Evita que o clique desfaça a seleção antes de salvar.
+
       onMouseDown={(event) => event.preventDefault()}
       onClick={() => void handleSave()}
       disabled={saving || loading}

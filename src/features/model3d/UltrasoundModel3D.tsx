@@ -14,7 +14,7 @@ import {
 import { useUltrasoundDevice } from "./useUltrasoundDevice";
 
 type UltrasoundModel3DProps = {
-  /** Chamado se o navegador não conseguir criar o contexto WebGL. */
+
   onUnavailable: () => void;
 };
 
@@ -187,7 +187,7 @@ export default function UltrasoundModel3D({
   const { state, dispatch } = useUltrasoundDevice();
   const [view, setView] = useState<ViewName>("clinica");
 
-  // A cena nasce uma vez; o estado do aparelho chega por `setDevice`.
+
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -214,7 +214,7 @@ export default function UltrasoundModel3D({
     });
     resizeObserver.observe(canvas);
 
-    // Só anima enquanto o modelo está visível na tela e a aba está ativa.
+
     let onScreen = false;
     const syncActive = () => controller.setActive(onScreen && !document.hidden);
     const intersectionObserver = new IntersectionObserver(([entry]) => {
@@ -224,13 +224,13 @@ export default function UltrasoundModel3D({
     intersectionObserver.observe(canvas);
     document.addEventListener("visibilitychange", syncActive);
 
-    // A rolagem da página gira e aproxima a câmera.
+
     const handleScroll = () =>
       controller.setScroll(Math.min(1, window.scrollY / 700));
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
 
-    // O mouse desloca levemente a câmera.
+
     const handlePointerMove = (event: PointerEvent) => {
       if (event.pointerType === "touch") return;
       controller.setPointer(

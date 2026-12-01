@@ -3,11 +3,11 @@ import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.j
 import type { Track } from "./textures";
 
 const TABLE_TOP_Y = 0.76;
-/** Joelho da perna tratada (a mais próxima da câmera), levemente elevado pelo rolo. */
+
 const KNEE = new THREE.Vector3(0.5, 0.93, 0.1);
 const KNEE_RADIUS = 0.078;
 
-/** Ponto mais alto do joelho, onde o transdutor é apoiado. */
+
 export const KNEE_TOP = new THREE.Vector3(KNEE.x, KNEE.y + KNEE_RADIUS, KNEE.z);
 
 export type PatientScene = {
@@ -18,7 +18,7 @@ export type PatientScene = {
 
 const v = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 
-/** Maca de tratamento com a paciente deitada de costas e a perna apoiada num rolo. */
+
 export function buildPatientTable(track: Track): PatientScene {
   const group = new THREE.Group();
 
@@ -33,7 +33,7 @@ export function buildPatientTable(track: Track): PatientScene {
     return mesh;
   };
 
-  // Cápsula entre dois pontos: usada para braços e pernas.
+
   const limb = (
     from: THREE.Vector3,
     to: THREE.Vector3,
@@ -52,7 +52,7 @@ export function buildPatientTable(track: Track): PatientScene {
     return mesh;
   };
 
-  // ---- Materiais -----------------------------------------------------------
+
   const steel = track(new THREE.MeshStandardMaterial({ color: 0xc4ccd0, metalness: 0.85, roughness: 0.3 }));
   const vinyl = track(
     new THREE.MeshPhysicalMaterial({
@@ -68,7 +68,7 @@ export function buildPatientTable(track: Track): PatientScene {
   const shorts = track(new THREE.MeshStandardMaterial({ color: 0x2f4a8a, roughness: 0.85 }));
   const hairMaterial = track(new THREE.MeshStandardMaterial({ color: 0x3a2a22, roughness: 0.8 }));
 
-  // ---- Maca ----------------------------------------------------------------
+
   add(new RoundedBoxGeometry(2.3, 0.09, 0.74, 4, 0.035), vinyl, [0.05, TABLE_TOP_Y - 0.045, 0]);
   add(new THREE.BoxGeometry(2.1, 0.05, 0.56), steel, [0.05, 0.66, 0]);
   [-1, 1].forEach((sx) => {
@@ -79,8 +79,8 @@ export function buildPatientTable(track: Track): PatientScene {
   });
   add(new THREE.BoxGeometry(1.9, 0.025, 0.03), steel, [0.05, 0.2, 0]);
 
-  // ---- Paciente deitada de costas (cabeça à esquerda, pés à direita) --------
-  // Travesseiro, cabeça com cabelo e pescoço
+
+
   add(new RoundedBoxGeometry(0.34, 0.1, 0.44, 4, 0.04), linen, [-1.0, TABLE_TOP_Y + 0.05, 0]);
   const head = add(new THREE.SphereGeometry(0.095, 28, 20), skin, [-0.99, TABLE_TOP_Y + 0.15, 0]);
   head.scale.set(1.12, 1, 0.94);
@@ -90,14 +90,14 @@ export function buildPatientTable(track: Track): PatientScene {
     [-0.995, TABLE_TOP_Y + 0.15, 0]
   );
   hair.scale.set(1.12, 1, 0.97);
-  hair.rotation.z = Math.PI / 2; // o cabelo fica no lado de cima da cabeça (eixo -x)
+  hair.rotation.z = Math.PI / 2;
   limb(v(-0.9, TABLE_TOP_Y + 0.13, 0), v(-0.82, TABLE_TOP_Y + 0.12, 0), 0.044, skin);
 
-  // Tronco (camiseta) e quadril (bermuda)
+
   add(new RoundedBoxGeometry(0.56, 0.2, 0.4, 6, 0.09), shirt, [-0.55, TABLE_TOP_Y + 0.1, 0]);
   add(new RoundedBoxGeometry(0.26, 0.17, 0.36, 6, 0.07), shorts, [-0.17, TABLE_TOP_Y + 0.085, 0]);
 
-  // Braços ao lado do corpo, com manga curta e mãos
+
   [-1, 1].forEach((side) => {
     const z = side * 0.255;
     const shoulder = v(-0.76, TABLE_TOP_Y + 0.085, z);
@@ -108,7 +108,7 @@ export function buildPatientTable(track: Track): PatientScene {
     add(new THREE.SphereGeometry(0.04, 16, 12), skin, [hand.x - 0.005, hand.y - 0.005, hand.z]);
   });
 
-  // Pernas: a mais próxima da câmera é a tratada (joelho elevado pelo rolo)
+
   const nearHip = v(-0.1, 0.855, 0.1);
   const nearAnkle = v(1.12, 0.85, 0.1);
   const farHip = v(-0.1, 0.85, -0.1);
@@ -125,7 +125,7 @@ export function buildPatientTable(track: Track): PatientScene {
   limb(farKnee, farAnkle, 0.062, skin);
   add(new THREE.SphereGeometry(KNEE_RADIUS - 0.004, 28, 20), skin, [farKnee.x, farKnee.y, farKnee.z]);
 
-  // Pés apontando para cima, com leve abertura para fora
+
   [nearAnkle, farAnkle].forEach((ankle, index) => {
     const outward = index === 0 ? 0.35 : -0.35;
     const foot = add(
@@ -136,7 +136,7 @@ export function buildPatientTable(track: Track): PatientScene {
     foot.rotation.set(0, outward * 0.4, 1.15);
   });
 
-  // Rolo de apoio sob o joelho tratado
+
   const bolster = add(
     new THREE.CylinderGeometry(0.075, 0.075, 0.24, 28),
     track(new THREE.MeshPhysicalMaterial({ color: 0xf2c94c, roughness: 0.5, clearcoat: 0.3 })),
@@ -144,7 +144,7 @@ export function buildPatientTable(track: Track): PatientScene {
   );
   bolster.rotation.x = Math.PI / 2;
 
-  // ---- Gel e calor (controlados pelo aparelho) ------------------------------
+
   const gel = add(
     new THREE.SphereGeometry(0.05, 28, 14),
     track(

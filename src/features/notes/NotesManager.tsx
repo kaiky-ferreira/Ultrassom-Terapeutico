@@ -4,7 +4,7 @@ import { normalizeText } from "../articles/utils";
 import NoteCard from "./NoteCard";
 import { useNotes } from "./useNotes";
 
-/** Busca, filtro por artigo e lista das anotações da pessoa (página e painel). */
+
 export default function NotesManager() {
   const { notes, create, update, remove } = useNotes();
   const [query, setQuery] = useState("");

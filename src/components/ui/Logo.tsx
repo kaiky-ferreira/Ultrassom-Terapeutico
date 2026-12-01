@@ -1,9 +1,9 @@
 type LogoProps = {
-  /** Texto claro, para fundos escuros. */
+
   light?: boolean;
 };
 
-/** Marca do site: ondas sonoras saindo de um transdutor. */
+
 export default function Logo({ light = false }: LogoProps) {
   return (
     <span className="inline-flex items-center gap-2.5">

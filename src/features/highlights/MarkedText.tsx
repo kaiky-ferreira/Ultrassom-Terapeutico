@@ -4,7 +4,7 @@ import type { SavedHighlight } from "../../lib/highlights";
 type MarkedTextProps = {
   text: string;
   blockId: string;
-  /** Destaques do artigo; só os deste bloco são aplicados. */
+
   highlights: SavedHighlight[];
   onRemove: (highlightId: string) => void;
 };
@@ -15,7 +15,7 @@ type Match = {
   endOffset: number;
 };
 
-/** Localiza cada destaque no texto, tolerando pequenas mudanças de conteúdo. */
+
 function findMatches(
   text: string,
   blockId: string,
@@ -36,7 +36,7 @@ function findMatches(
       text.slice(startOffset, endOffset) === highlight.selected_text;
 
     if (!offsetsMatch) {
-      // Se o texto mudou de lugar, só aceita a nova posição quando ela é única.
+
       startOffset = text.indexOf(highlight.selected_text);
       if (
         startOffset < 0 ||
@@ -56,7 +56,7 @@ function findMatches(
   return matches.sort((a, b) => a.startOffset - b.startOffset);
 }
 
-/** Renderiza um texto com os trechos destacados pela pessoa. */
+
 export default function MarkedText({
   text,
   blockId,

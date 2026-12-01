@@ -1,18 +1,18 @@
-/**
- * Contas, favoritos e destaques guardados no próprio navegador (localStorage).
- * Não há servidor: os dados ficam neste aparelho e neste navegador.
- *
- * Senhas e códigos de recuperação nunca são guardados em texto: usa-se
- * PBKDF2-SHA256 com sal aleatório (WebCrypto).
- */
+
+
+
+
+
+
+
 import type { NewHighlight, SavedHighlight } from "./highlights";
 
 export type AccountUser = {
   id: string;
   email: string;
-  /** Nome de exibição (profissionais). */
+
   name?: string;
-  /** true para profissionais (login pelo servidor). */
+
   admin?: boolean;
 };
 
@@ -30,9 +30,9 @@ const favoritesKey = (userId: string) => `ultrassom_favorites_${userId}`;
 const highlightsKey = (userId: string) => `ultrassom_highlights_${userId}`;
 
 const PBKDF2_ITERATIONS = 150_000;
-const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // sem 0/O/1/I
+const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
-// ---- Acesso seguro ao localStorage ------------------------------------------
+
 
 function readJson<T>(key: string, fallback: T): T {
   try {
@@ -53,7 +53,7 @@ function writeJson(key: string, value: unknown) {
   }
 }
 
-// ---- Criptografia -------------------------------------------------------------
+
 
 function toBase64(bytes: Uint8Array) {
   return btoa(String.fromCharCode(...bytes));
@@ -104,12 +104,12 @@ const normalizeCode = (code: string) =>
   code.toUpperCase().replace(/[^A-Z0-9]/g, "");
 const normalizeEmail = (email: string) => email.trim().toLowerCase();
 
-// ---- Contas -------------------------------------------------------------------
+
 
 const readUsers = () => readJson<StoredUser[]>(USERS_KEY, []);
 const publicUser = ({ id, email }: StoredUser): AccountUser => ({ id, email });
 
-/** Cria a conta e devolve o código de recuperação (mostrado uma única vez). */
+
 export async function registerUser(email: string, password: string) {
   const normalized = normalizeEmail(email);
   const users = readUsers();
@@ -146,7 +146,7 @@ export async function loginUser(email: string, password: string) {
   return publicUser(user);
 }
 
-/** Define uma nova senha a partir do e-mail e do código de recuperação. */
+
 export async function resetPassword(
   email: string,
   recoveryCode: string,
@@ -162,7 +162,7 @@ export async function resetPassword(
   const codeHash = await derive(normalizeCode(recoveryCode), user.recoverySalt);
   if (codeHash !== user.recoveryHash) throw invalid;
 
-  // Gera também um novo código, porque o anterior já foi usado.
+
   const newCode = newRecoveryCode();
   const salt = randomSalt();
   const recoverySalt = randomSalt();
@@ -180,7 +180,7 @@ export async function resetPassword(
   return { user: publicUser(updated), recoveryCode: newCode };
 }
 
-// ---- Sessão --------------------------------------------------------------------
+
 
 export function setSession(userId: string) {
   writeJson(SESSION_KEY, userId);
@@ -190,7 +190,7 @@ export function clearSession() {
   try {
     window.localStorage.removeItem(SESSION_KEY);
   } catch {
-    // Sem armazenamento: nada a limpar.
+
   }
 }
 
@@ -200,7 +200,7 @@ export function readSessionUser(): AccountUser | null {
   return user ? publicUser(user) : null;
 }
 
-// ---- Favoritos -------------------------------------------------------------------
+
 
 export function getFavorites(userId: string) {
   return readJson<string[]>(favoritesKey(userId), []);
@@ -218,14 +218,14 @@ export function removeFavorite(userId: string, topicId: string) {
   );
 }
 
-// ---- Destaques -------------------------------------------------------------------
 
-/** Mais recentes primeiro. */
+
+
 export function getHighlights(userId: string) {
   return readJson<SavedHighlight[]>(highlightsKey(userId), []);
 }
 
-/** Salva os destaques novos (ignora os já existentes) e devolve os criados. */
+
 export function addHighlights(userId: string, selections: NewHighlight[]) {
   const current = getHighlights(userId);
   const created: SavedHighlight[] = selections
@@ -255,7 +255,7 @@ export function removeHighlight(userId: string, highlightId: string) {
   );
 }
 
-// ---- Sessão de profissional (login validado pelo servidor) ------------------------
+
 
 export type AdminSession = { token: string; exp: number; name: string; email: string };
 
@@ -269,21 +269,21 @@ export function clearAdminSession() {
   try {
     window.localStorage.removeItem(ADMIN_KEY);
   } catch {
-    // Sem armazenamento: nada a limpar.
+
   }
 }
 
-/** Sessão de profissional ainda válida (ou null se não há ou se expirou). */
+
 export function readAdminSession(): AdminSession | null {
   const session = readJson<AdminSession | null>(ADMIN_KEY, null);
   return session && session.exp > Date.now() ? session : null;
 }
 
-// ---- Anotações -----------------------------------------------------------------------
+
 
 export type Note = {
   id: string;
-  /** Artigo a que a anotação se refere (null = anotação livre). */
+
   topicId: string | null;
   title: string;
   body: string;
@@ -293,14 +293,14 @@ export type Note = {
 
 const notesKey = (userId: string) => `ultrassom_notes_${userId}`;
 
-/** Mais recentemente alteradas primeiro. */
+
 export function getNotes(userId: string) {
   return readJson<Note[]>(notesKey(userId), []).sort((a, b) =>
     b.updatedAt.localeCompare(a.updatedAt)
   );
 }
 
-/** Cria ou atualiza uma anotação (pelo id). */
+
 export function saveNote(
   userId: string,
   note: Pick<Note, "topicId" | "title" | "body"> & { id?: string }
@@ -330,11 +330,11 @@ export function deleteNote(userId: string, noteId: string) {
     readJson<Note[]>(notesKey(userId), []).filter((item) => item.id !== noteId)
   );
 }
-// ---- Progresso de estudo ---------------------------------------------------------------
+
 
 const progressKey = (userId: string) => `ultrassom_progress_${userId}`;
 
-/** Ids dos artigos marcados como estudados. */
+
 export function getStudied(userId: string) {
   return readJson<string[]>(progressKey(userId), []);
 }

@@ -23,7 +23,7 @@ import { AuthContext, type AuthContextValue } from "./AuthContext";
 const messageOf = (error: unknown) =>
   error instanceof Error ? error.message : "Ocorreu um erro inesperado. Tente novamente.";
 
-/** O profissional usa as mesmas áreas do site (favoritos, anotações...) com um id próprio. */
+
 const adminAsUser = (admin: AdminSession): AccountUser => ({
   id: `admin-${admin.email}`,
   email: admin.email,
@@ -32,11 +32,11 @@ const adminAsUser = (admin: AdminSession): AccountUser => ({
 });
 
 export default function AuthProvider({ children }: { children: ReactNode }) {
-  // A sessão fica no navegador, então a leitura é imediata.
+
   const [account, setAccount] = useState<AccountUser | null>(() => readSessionUser());
   const [admin, setAdmin] = useState<AdminSession | null>(() => readAdminSession());
 
-  // Mantém várias abas sincronizadas (entrar/sair em uma reflete nas outras).
+
   useEffect(() => {
     const sync = () => {
       setAccount(readSessionUser());
@@ -46,7 +46,7 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("storage", sync);
   }, []);
 
-  // O login de profissional vence quando existe e ainda não expirou.
+
   useEffect(() => {
     if (!admin) return;
 

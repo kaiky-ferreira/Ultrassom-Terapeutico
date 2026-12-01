@@ -13,7 +13,7 @@ export type BookingRequest = {
 
 export type BookingConfirmation = { id: string; date: string; time: string };
 
-/** O servidor de agendamento não está configurado (sem banco). */
+
 export class BookingUnavailableError extends Error {}
 
 async function call<T>(body: Record<string, unknown>): Promise<T> {
@@ -52,7 +52,7 @@ export async function createBooking(request: BookingRequest) {
   return data.booking;
 }
 
-/** AAAA-MM-DD → "Quinta-feira, 3 de dezembro de 2026". */
+
 export function formatLongDate(date: string) {
   const text = new Date(`${date}T12:00:00`).toLocaleDateString("pt-BR", {
     weekday: "long",
@@ -63,7 +63,7 @@ export function formatLongDate(date: string) {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-/** Data de hoje (AAAA-MM-DD) no fuso do Brasil. */
+
 export function todayInBrazil() {
   return new Date().toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
 }

@@ -20,7 +20,7 @@ const field =
 
 type SlotsState = { date: string; slots?: Slot[]; error?: string };
 
-/** "Marque sua consulta": dados básicos + escolha do dia e do horário (9h às 17h). */
+
 export default function BookingPage() {
   const { user } = useAuth();
   const today = todayInBrazil();
@@ -39,7 +39,7 @@ export default function BookingPage() {
   const [error, setError] = useState("");
   const [confirmation, setConfirmation] = useState<BookingConfirmation | null>(null);
 
-  // Ao escolher o dia, busca os horários livres.
+
   useEffect(() => {
     if (!date) return;
 
@@ -97,7 +97,7 @@ export default function BookingPage() {
         setUnavailable(true);
       } else {
         setError(failure instanceof Error ? failure.message : "Erro inesperado.");
-        // O horário pode ter sido ocupado por outra pessoa: atualiza a lista.
+
         setTime("");
         setSlotsState(null);
         void fetchSlots(date)
@@ -189,7 +189,7 @@ export default function BookingPage() {
         )}
 
         <form onSubmit={submit} className="grid gap-8 lg:grid-cols-2">
-          {/* 1. Dados */}
+
           <section
             aria-labelledby="dados-titulo"
             className="rounded-3xl border border-slate-200 bg-white p-6 shadow-card sm:p-8"
@@ -281,7 +281,7 @@ export default function BookingPage() {
             </div>
           </section>
 
-          {/* 2. Dia e horário */}
+
           <section
             aria-labelledby="horario-titulo"
             className="rounded-3xl border border-slate-200 bg-white p-6 shadow-card sm:p-8"
@@ -365,7 +365,7 @@ export default function BookingPage() {
             </div>
           </section>
 
-          {/* Envio */}
+
           <div className="lg:col-span-2">
             <label className="flex items-start gap-3 text-sm leading-6 text-slate-800">
               <input

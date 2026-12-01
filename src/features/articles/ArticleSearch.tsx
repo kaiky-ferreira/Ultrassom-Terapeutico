@@ -12,7 +12,7 @@ type SearchResult = {
 
 const MAX_RESULTS = 8;
 
-/** Índice de busca montado uma única vez: um item por seção de cada artigo. */
+
 const searchIndex = topics.flatMap((topic) =>
   topic.content.map((section) => ({
     result: {

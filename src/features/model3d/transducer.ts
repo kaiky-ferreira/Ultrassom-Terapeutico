@@ -3,10 +3,10 @@ import type { Track } from "./textures";
 
 export const TRANSDUCER_HEIGHT = 0.23;
 
-/**
- * Transdutor (cabeçote): corpo torneado, face metálica e protetor do cabo.
- * A origem fica no centro da face de contato com a pele.
- */
+
+
+
+
 export function buildTransducer(track: Track) {
   const group = new THREE.Group();
 

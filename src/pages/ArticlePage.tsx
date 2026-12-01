@@ -23,7 +23,7 @@ export default function ArticlePage() {
 
   if (!topic) return <NotFoundPage />;
 
-  // A chave recria a página (índice de seções, progresso) ao trocar de artigo.
+
   return <ArticleView key={topic.id} topic={topic} />;
 }
 
@@ -67,7 +67,7 @@ function ArticleView({ topic }: { topic: Topic }) {
       <ReadingProgress targetId={topic.id} />
       <HighlightSelectionButton />
 
-      {/* Cabeçalho do artigo */}
+
       <header className="border-b border-slate-200 bg-gradient-to-b from-brand-50 to-canvas">
         <Container className="py-10 sm:py-14">
           <nav aria-label="Você está em" className="mb-6 text-sm text-slate-600">
@@ -122,7 +122,7 @@ function ArticleView({ topic }: { topic: Topic }) {
         </Container>
       </header>
 
-      {/* Texto + índice lateral */}
+
       <Container className="grid gap-10 pt-10 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16">
         <div className="min-w-0 max-w-3xl">
           <details className="mb-8 rounded-2xl border border-slate-200 bg-white p-4 lg:hidden">
@@ -170,7 +170,7 @@ function ArticleView({ topic }: { topic: Topic }) {
         </aside>
       </Container>
 
-      {/* Navegação entre artigos */}
+
       <Container className="pt-14">
         <nav
           aria-label="Outros resumos"

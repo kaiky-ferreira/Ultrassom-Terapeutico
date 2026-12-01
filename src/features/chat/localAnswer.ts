@@ -1,8 +1,8 @@
-/**
- * Assistente gratuito e offline: encontra, nos artigos, os trechos mais
- * parecidos com a pergunta. Não usa IA nem servidor, então nunca gasta nada,
- * nunca tem limite e nunca responde fora do conteúdo dos artigos.
- */
+
+
+
+
+
 import { topics } from "../../data/topics";
 import { articlePath, normalizeText } from "../articles/utils";
 
@@ -11,7 +11,7 @@ export type Passage = {
   topicTitle: string;
   heading: string;
   text: string;
-  /** Endereço do artigo já na seção do trecho. */
+
   href: string;
 };
 
@@ -26,15 +26,16 @@ const STOPWORDS = new Set(
     "ser sao foi ha tem tenho temos estar esta estao isso isto esse essa esses essas aquele aquela " +
     "meu minha seu sua ele ela eles elas voce vocês nos ao aos pelo pela pelos pelas entre ate " +
     "ja nao sim tambem so pode podem deve devem fazer faz fez posso preciso quero queria gostaria " +
+    "ultrassom terapeutico terapeutica terapia " +
     "falar fale explique explica diga dizer saber sabe qual diferenca diferencas significa significado " +
     "serve servem funciona funcionam funcao importante importantes exemplo"
   ).split(" ")
 );
 
-/** Um único termo basta quando ele é raro nos artigos (ex.: "gel", "gestação"). */
+
 const RARE_TERM_IDF = 2.2;
 
-/** Raiz simples: ignora plural e terminações ("frequência"/"frequências"). */
+
 function stem(word: string) {
   return word.length > 6 ? word.slice(0, 6) : word.replace(/(es|s)$/, "");
 }
@@ -42,7 +43,7 @@ function stem(word: string) {
 function tokenize(text: string) {
   return normalizeText(text)
     .split(/[^a-z0-9]+/)
-    // Números soltos ("1 e 3 MHz") também contam; o resto precisa de 3+ letras.
+
     .filter((word) => (word.length >= 3 || /^\d$/.test(word)) && !STOPWORDS.has(word))
     .map(stem);
 }
@@ -85,7 +86,7 @@ function buildIndex() {
 
   }
 
-  // Termos raros pesam mais do que termos que aparecem em todo lugar.
+
   const documentFrequency = new Map<string, number>();
   passages.forEach((passage) =>
     passage.tokens.forEach((token) =>
@@ -101,14 +102,14 @@ function buildIndex() {
   return cache;
 }
 
-/** Corta no limite de palavras, sem partir no meio de uma palavra. */
+
 function shorten(text: string, max = 280) {
   if (text.length <= max) return text;
   const cut = text.slice(0, max);
   return `${cut.slice(0, cut.lastIndexOf(" ")).trimEnd()}…`;
 }
 
-/** Devolve até 2 trechos relevantes, ou null se a pergunta não aparece nos artigos. */
+
 export function findLocalAnswer(question: string): LocalAnswer | null {
   const queryTokens = [...new Set(tokenize(question))];
   if (queryTokens.length === 0) return null;
@@ -132,7 +133,7 @@ export function findLocalAnswer(question: string): LocalAnswer | null {
 
       return { passage, score, matched, rarest };
     })
-    // Aceita o trecho se cobre 2+ termos da pergunta ou se casa com um termo raro.
+
     .filter(
       (item) =>
         item.matched >= Math.min(2, queryTokens.length) ||
@@ -147,7 +148,7 @@ export function findLocalAnswer(question: string): LocalAnswer | null {
 
   for (const item of scored) {
     if (item.score < best * 0.6) break;
-    // Evita dois trechos da mesma seção.
+
     if (chosen.some((c) => c.href === item.passage.href && c.heading === item.passage.heading)) {
       continue;
     }

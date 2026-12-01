@@ -1,29 +1,29 @@
-/**
- * Função serverless da Vercel: POST /api/inbox
- *
- * Mensagens entre visitantes e profissionais ("falar com um humano"), agendamento
- * de consultas e login dos profissionais. Corpo JSON: { action, ...dados }.
- *
- * Visitante (identificado por um id aleatório guardado no navegador dele):
- *   visitor.send  { visitorId, name?, text }
- *   visitor.poll  { visitorId }
- *   booking.slots  { date }                       → horários livres/ocupados do dia
- *   booking.create { name, cpf, phone, email?, reason?, date, time, consent }
- * Profissional (cabeçalho Authorization: Bearer <token>):
- *   admin.login   { email, password }            → { token, name, email, exp }
- *   admin.list                                    → conversas
- *   admin.thread  { visitorId }                   → mensagens + anotações internas
- *   admin.reply   { visitorId, text }
- *   admin.note    { visitorId, text }             → anotações internas da conversa
- *   admin.bookings                                → consultas agendadas
- *   admin.booking { id, status }                  → pendente | confirmada | cancelada
- *
- * Variáveis de ambiente:
- *   ADMIN_USERS   JSON: [{"name":"Dra. Ana","email":"ana@exemplo.com","password":"..."}]
- *   ADMIN_SECRET  texto longo e aleatório (assina o login dos profissionais)
- *   UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN   banco (Vercel → Storage → Upstash Redis)
- *   INBOX_STORE=memory   só para testes locais (memória do processo; NÃO use em produção)
- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 import { createHash, createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { env } from "./_env.ts";
 
@@ -41,19 +41,19 @@ type BookingStatus = "pendente" | "confirmada" | "cancelada";
 type Booking = {
   id: string;
   name: string;
-  /** Texto livre: não há validação de formato. */
+
   cpf: string;
   phone: string;
   email: string;
   reason: string;
-  date: string; // AAAA-MM-DD
-  time: string; // HH:MM
+  date: string;
+  time: string;
   status: BookingStatus;
   createdAt: number;
 };
 
 interface Store {
-  /** Reserva o horário; false se já estiver ocupado (operação atômica no Redis). */
+
   claimSlot(date: string, time: string): Promise<boolean>;
   releaseSlot(date: string, time: string): Promise<void>;
   takenSlots(date: string): Promise<string[]>;
@@ -74,13 +74,13 @@ const MAX_NOTES = 4000;
 const KEEP_MESSAGES = 300;
 const TOKEN_HOURS = 12;
 
-// ---- Agendamento ------------------------------------------------------------------
-// Consultas de 1 hora, de segunda a sexta, das 9h às 17h (o último horário começa às 16h).
+
+
 const SLOT_TIMES = ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00"];
 const DAYS_AHEAD = 60;
 const TIMEZONE = "America/Sao_Paulo";
 
-/** Data (AAAA-MM-DD) e hora (HH:MM) agora, no fuso do Brasil. */
+
 function nowInBrazil() {
   const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone: TIMEZONE,
@@ -101,7 +101,7 @@ const addDays = (date: string, days: number) => {
   return d.toISOString().slice(0, 10);
 };
 
-/** Devolve a mensagem de erro, ou null se a data é válida para agendar. */
+
 function dateError(date: unknown): string | null {
   if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return "Data inválida.";
   const parsed = new Date(`${date}T00:00:00Z`);
@@ -115,7 +115,7 @@ function dateError(date: unknown): string | null {
   return null;
 }
 
-/** Horário que já passou (hoje) ou que começa em menos de 1 hora. */
+
 function slotTooSoon(date: string, time: string) {
   const now = nowInBrazil();
   if (date !== now.date) return false;
@@ -123,9 +123,9 @@ function slotTooSoon(date: string, time: string) {
   return minutes(time) < minutes(now.time) + 60;
 }
 
-// ---- Armazenamento --------------------------------------------------------------
 
-/** Memória do processo (só testes locais). Sobrevive a recargas do servidor de desenvolvimento. */
+
+
 function memoryStore(): Store {
   const g = globalThis as unknown as {
     __inbox?: {
@@ -192,7 +192,7 @@ function memoryStore(): Store {
   };
 }
 
-/** Upstash Redis via REST (plano gratuito, sem cartão). */
+
 function upstashStore(url: string, token: string): Store {
   async function redis(...command: (string | number)[]) {
     const response = await fetch(url, {
@@ -206,7 +206,7 @@ function upstashStore(url: string, token: string): Store {
 
   return {
     async claimSlot(date, time) {
-      // SADD devolve 1 só para quem adiciona primeiro: duas pessoas não levam o mesmo horário.
+
       return (await redis("SADD", `slots:${date}`, time)) === 1;
     },
     async releaseSlot(date, time) {
@@ -268,7 +268,7 @@ function getStore(): Store | null {
   return null;
 }
 
-// ---- Login dos profissionais -----------------------------------------------------
+
 type AdminUser = { name: string; email: string; password: string };
 
 function adminUsers(): AdminUser[] {
@@ -311,7 +311,7 @@ function readToken(request: Request): { email: string; name: string } | null {
       name: string;
       exp: number;
     };
-    // O profissional precisa continuar existindo em ADMIN_USERS.
+
     const stillAdmin = adminUsers().some((user) => user.email === data.email);
     return data.exp > Date.now() && stillAdmin ? { email: data.email, name: data.name } : null;
   } catch {
@@ -319,7 +319,7 @@ function readToken(request: Request): { email: string; name: string } | null {
   }
 }
 
-// ---- Limite de uso por IP (melhor esforço: fica na memória da função) --------------
+
 const hits = new Map<string, number[]>();
 
 function allow(key: string, max: number, windowMs: number) {
@@ -333,7 +333,7 @@ function allow(key: string, max: number, windowMs: number) {
   return true;
 }
 
-// ---- Utilidades ----------------------------------------------------------------------
+
 const json = (data: unknown, status = 200) =>
   Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
 
@@ -372,7 +372,7 @@ export async function POST(request: Request) {
     return json({ error: "Pedido inválido." }, 400);
   }
 
-  // O login dos profissionais não usa o banco; todo o resto (mensagens, consultas) usa.
+
   if (!maybeStore && body.action !== "admin.login") {
     return json({ error: "O atendimento por mensagem ainda não foi configurado." }, 503);
   }
@@ -382,7 +382,7 @@ export async function POST(request: Request) {
 
   try {
     switch (body.action) {
-      // ---------- Visitante ----------
+
       case "visitor.send": {
         if (!isVisitorId(body.visitorId)) return json({ error: "Pedido inválido." }, 400);
         const text = clean(body.text, MAX_TEXT);
@@ -422,7 +422,7 @@ export async function POST(request: Request) {
         return json({ messages: await store.messages(id), unread: meta?.unreadVisitor ?? 0 });
       }
 
-      // ---------- Agendamento (público) ----------
+
       case "booking.slots": {
         const error = dateError(body.date);
         if (error) return json({ error }, 400);
@@ -440,7 +440,7 @@ export async function POST(request: Request) {
 
       case "booking.create": {
         const name = clean(body.name, 80);
-        const cpf = clean(body.cpf, 20); // sem validação de formato, a pedido
+        const cpf = clean(body.cpf, 20);
         const phone = clean(body.phone, 30).replace(/[^\d+() -]/g, "");
         const email = clean(body.email, 120);
         const reason = clean(body.reason, 300);
@@ -489,13 +489,13 @@ export async function POST(request: Request) {
         try {
           await store.putBooking(booking);
         } catch (failure) {
-          await store.releaseSlot(date, time); // não deixa o horário preso sem consulta
+          await store.releaseSlot(date, time);
           throw failure;
         }
         return json({ ok: true, booking: { id: booking.id, date, time } });
       }
 
-      // ---------- Profissional ----------
+
       case "admin.login": {
         const key = secret();
         const users = adminUsers();
@@ -510,7 +510,7 @@ export async function POST(request: Request) {
         const password = typeof body.password === "string" ? body.password : "";
         const user = users.find((item) => item.email.toLowerCase() === email);
 
-        // Compara sempre, para não revelar se o e-mail existe.
+
         const passwordOk = sameText(password, user?.password ?? randomUUID());
         if (!user || !passwordOk) return json({ error: "E-mail ou senha incorretos." }, 401);
 
@@ -538,7 +538,7 @@ export async function POST(request: Request) {
         if (!booking) return json({ error: "Consulta não encontrada." }, 404);
 
         if (booking.status !== "cancelada" && status === "cancelada") {
-          await store.releaseSlot(booking.date, booking.time); // o horário volta a ficar livre
+          await store.releaseSlot(booking.date, booking.time);
         } else if (booking.status === "cancelada" && status !== "cancelada") {
           if (!(await store.claimSlot(booking.date, booking.time))) {
             return json({ error: "Esse horário já foi reservado por outra pessoa." }, 409);

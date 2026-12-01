@@ -6,7 +6,7 @@ type RecoveryCodePanelProps = {
   onContinue: () => void;
 };
 
-/** Mostra o código de recuperação uma única vez, para a pessoa guardá-lo. */
+
 export default function RecoveryCodePanel({
   code,
   title,

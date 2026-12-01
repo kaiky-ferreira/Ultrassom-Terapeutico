@@ -5,7 +5,7 @@ import {
   isEmitting,
 } from "./deviceState";
 
-/** Estado do aparelho simulado + contagem regressiva do temporizador. */
+
 export function useUltrasoundDevice() {
   const [state, dispatch] = useReducer(deviceReducer, initialDeviceState);
   const emitting = isEmitting(state);

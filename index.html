@@ -19,7 +19,7 @@
     />
     <title>Ultrassom Terapêutico</title>
     <script>
-      // Aplica o modo escuro antes da página aparecer (evita um "piscar" de tela clara).
+
       try {
         var stored = localStorage.getItem("ultrassom_dark_mode");
         var dark = stored === null ? matchMedia("(prefers-color-scheme: dark)").matches : stored === "true";

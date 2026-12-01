@@ -6,7 +6,7 @@ type ArticleTocProps = {
   sections: TopicContent[];
 };
 
-/** Lista de seções do artigo, destacando a que está sendo lida. */
+
 export default function ArticleToc({ sections }: ArticleTocProps) {
   const [activeId, setActiveId] = useState(sections[0]?.id ?? "");
 
@@ -25,7 +25,7 @@ export default function ArticleToc({ sections }: ArticleTocProps) {
 
         if (visible[0]) setActiveId(visible[0].target.id);
       },
-      // Considera "atual" a seção que cruza a faixa superior da tela.
+
       { rootMargin: "-96px 0px -65% 0px" }
     );
 

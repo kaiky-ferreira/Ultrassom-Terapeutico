@@ -6,15 +6,15 @@ import ArticleVisuals from "./ArticleVisuals";
 
 type ArticleBodyProps = {
   topic: Topic;
-  /** Destaques da pessoa logada neste artigo. */
+
   highlights: SavedHighlight[];
   onRemoveHighlight: (highlightId: string) => void;
 };
 
-/**
- * Conteúdo completo de um artigo. Os ids dos blocos (`data-highlight-block-id`)
- * não devem mudar: é por eles que os destaques já salvos são reencontrados.
- */
+
+
+
+
 export default function ArticleBody({
   topic,
   highlights,

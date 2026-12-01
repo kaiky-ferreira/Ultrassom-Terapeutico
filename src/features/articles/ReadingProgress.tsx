@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-/** Barra fina no topo da tela que mostra quanto do artigo já foi lido. */
+
 export default function ReadingProgress({ targetId }: { targetId: string }) {
   const barRef = useRef<HTMLDivElement>(null);
 

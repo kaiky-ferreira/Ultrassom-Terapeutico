@@ -5,7 +5,7 @@ import { useFavorites } from "./useFavorites";
 type FavoriteButtonProps = {
   topicId: string;
   title: string;
-  /** "icon" é só o coração; "labeled" inclui o texto ao lado. */
+
   variant?: "icon" | "labeled";
   className?: string;
 };
@@ -42,7 +42,7 @@ export default function FavoriteButton({
       ? "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition"
       : "inline-flex h-10 w-10 items-center justify-center rounded-full transition";
 
-  // Visitantes são convidados a entrar para poder favoritar.
+
   if (!user) {
     return (
       <Link

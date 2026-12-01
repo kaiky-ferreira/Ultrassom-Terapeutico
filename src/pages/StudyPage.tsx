@@ -14,7 +14,7 @@ import NotFoundPage from "./NotFoundPage";
 
 type Tab = "notas" | "assistente";
 
-/** Área de estudos: artigo, anotações e assistente de IA lado a lado. */
+
 export default function StudyPage() {
   const { articleId } = useParams();
   const { user } = useAuth();

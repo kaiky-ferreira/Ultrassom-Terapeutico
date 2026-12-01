@@ -6,7 +6,7 @@ import { articlePath } from "../features/articles/utils";
 export default function SiteFooter() {
   return (
     <footer className="scheme-fixed mt-20 bg-brand-950 text-slate-300">
-      {/* Folga extra embaixo para o botão de acessibilidade não cobrir o texto. */}
+
       <div className="mx-auto max-w-7xl px-5 pb-24 pt-12 sm:px-8">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>

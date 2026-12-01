@@ -37,7 +37,7 @@ function Warning({ children }: { children: ReactNode }) {
 const format = (value: number) =>
   value.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
 
-/** Calculadora didática: tempo = área de tratamento ÷ ERA do cabeçote. */
+
 export default function TimeCalculator() {
   const ids = { width: useId(), length: useId(), era: useId() };
   const [width, setWidth] = useState("");

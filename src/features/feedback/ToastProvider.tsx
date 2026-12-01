@@ -33,7 +33,7 @@ export default function ToastProvider({ children }: { children: ReactNode }) {
 
   const dismiss = useCallback(() => setToast(null), []);
 
-  // Mensagens de erro ficam até serem fechadas; as demais somem sozinhas.
+
   useEffect(() => {
     if (!toast || toast.tone === "error") return;
 

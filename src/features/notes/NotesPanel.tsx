@@ -1,7 +1,7 @@
 import NoteCard from "./NoteCard";
 import { useNotes } from "./useNotes";
 
-/** Anotações de um artigo (usado na área de estudos). */
+
 export default function NotesPanel({ topicId }: { topicId: string }) {
   const { notes, create, update, remove } = useNotes();
   const own = notes.filter((note) => note.topicId === topicId);

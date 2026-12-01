@@ -2,7 +2,7 @@ const SPECIAL_CHARACTERS = "!@#$%^&*()_+-=[]{};'\":|<>?,./`~";
 
 export type PasswordCriterion = { label: string; met: boolean };
 
-/** Requisitos de uma senha forte, usados no cadastro e na redefinição. */
+
 export function getPasswordCriteria(password: string): PasswordCriterion[] {
   return [
     { label: "Pelo menos 10 caracteres", met: password.length >= 10 },

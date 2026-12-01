@@ -7,7 +7,7 @@ export type PreferencesContextValue = {
   setTextScale: (scale: TextScale) => void;
   highContrast: boolean;
   toggleHighContrast: () => void;
-  /** Modo escuro (segue o sistema até a pessoa escolher). */
+
   darkMode: boolean;
   toggleDarkMode: () => void;
 };

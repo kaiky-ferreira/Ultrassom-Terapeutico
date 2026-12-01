@@ -5,7 +5,7 @@ type ArticleCoverProps = {
   className?: string;
 };
 
-/** Ilustração para artigos que ainda não têm imagem própria. */
+
 function GeneratedCover({ topicId }: { topicId: string }) {
   return (
     <div

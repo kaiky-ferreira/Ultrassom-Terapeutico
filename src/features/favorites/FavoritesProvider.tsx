@@ -27,7 +27,7 @@ export default function FavoritesProvider({
     userId ? getFavorites(userId) : []
   );
 
-  // Recarrega ao trocar de conta ou quando outra aba altera os favoritos.
+
   useEffect(() => {
     if (!userId) return;
 
@@ -63,7 +63,7 @@ export default function FavoritesProvider({
 
   const value = useMemo<FavoritesContextValue>(
     () => ({
-      // Sem conta não há favoritos para mostrar.
+
       favoriteIds: userId ? favoriteIds : [],
       loading: false,
       error: "",

@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import { topics } from "../../data/topics";
 import { articlePath } from "../articles/utils";
 
-/** Artigo completo dentro do chat: título, seções e o link para a página dele. */
+
 export default function ArticleFull({
   topicId,
   onNavigate = () => {},

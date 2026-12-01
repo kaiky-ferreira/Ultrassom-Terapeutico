@@ -8,11 +8,11 @@ import evidencePhoto from "../../assets/pesquisa-evidencias.png";
 export type ArticleCoverImage = {
   src: string;
   alt: string;
-  /** "contain" para diagramas (não cortar); "cover" para fotografias. */
+
   fit: "cover" | "contain";
 };
 
-/** Imagem de capa por artigo. Artigos sem imagem usam uma ilustração gerada. */
+
 export const articleCovers: Record<string, ArticleCoverImage> = {
   introducao: {
     src: introductionPhoto,
@@ -56,7 +56,7 @@ export const articleCovers: Record<string, ArticleCoverImage> = {
   },
 };
 
-/** Imagem de destaque da página inicial. */
+
 export const heroImage = {
   src: practicePhoto,
   alt: "Fisioterapeuta aplicando ultrassom terapêutico no joelho de uma pessoa deitada",

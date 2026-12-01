@@ -9,7 +9,7 @@ export default function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const { user, signIn, signUp } = useAuth();
-  // Código mostrado uma única vez, logo depois de criar a conta.
+
   const [codigoRecuperacao, setCodigoRecuperacao] = useState<string | null>(null);
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
@@ -21,7 +21,7 @@ export default function LoginPage() {
   const [erro, setErro] = useState(false);
   const [gavetaAberta, setGavetaAberta] = useState(false);
 
-  // Página para onde voltar depois de entrar (ex.: a que pediu o login).
+
   const destino =
     (location.state as { from?: { pathname: string; search?: string } } | null)
       ?.from ?? null;
@@ -36,7 +36,7 @@ export default function LoginPage() {
     });
   }
 
-  // Quem já está logado sai desta tela — exceto enquanto vê o código de recuperação.
+
   useEffect(() => {
     if (user && codigoRecuperacao === null) {
       navigate(
@@ -153,8 +153,8 @@ export default function LoginPage() {
 
   return (
     <main className="min-h-screen bg-white lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(25rem,0.85fr)]">
-     
-     
+
+
       <section
         className="relative isolate flex min-h-[100svh] flex-col scheme-fixed overflow-hidden bg-slate-950 text-white lg:hidden"
         aria-hidden={gavetaAberta}
@@ -216,7 +216,7 @@ export default function LoginPage() {
         </div>
       </section>
 
-     
+
 
       <section className="relative hidden overflow-hidden bg-gradient-to-br from-brand-50 via-canvas to-brand-100 px-6 py-8 sm:px-10 sm:py-10 lg:order-1 lg:flex lg:min-h-screen lg:items-center lg:px-12 lg:py-12 xl:px-20">
         <div
@@ -287,7 +287,7 @@ export default function LoginPage() {
         />
       )}
 
-     
+
 
       <section
         role={gavetaAberta ? "dialog" : undefined}

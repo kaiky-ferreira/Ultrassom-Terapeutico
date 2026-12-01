@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router";
 import Logo from "../../components/ui/Logo";
 import { useAuth } from "../auth/useAuth";
 
-/** Login dos profissionais (validado pelo servidor). */
+
 export default function AdminLoginPage() {
   const navigate = useNavigate();
   const location = useLocation();

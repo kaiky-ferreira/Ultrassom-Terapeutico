@@ -10,7 +10,7 @@ export type SavedHighlight = {
   created_at: string;
 };
 
-/** Dados necessários para salvar um novo destaque. */
+
 export type NewHighlight = Pick<
   SavedHighlight,
   | "topic_id"

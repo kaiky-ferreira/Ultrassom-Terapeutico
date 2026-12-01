@@ -7,11 +7,11 @@ type NoteCardProps = {
   note: Note;
   onSave: (id: string, patch: Pick<Note, "title" | "body">) => void;
   onDelete: (id: string) => void;
-  /** Mostra o artigo ao qual a anotação pertence, com link. */
+
   showTopic?: boolean;
 };
 
-/** Anotação editável: salva sozinha 0,7 s depois de parar de digitar. */
+
 export default function NoteCard({
   note,
   onSave,

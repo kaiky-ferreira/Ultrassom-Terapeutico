@@ -31,7 +31,7 @@ export default function HighlightsProvider({
     userId ? getHighlights(userId) : []
   );
 
-  // Recarrega ao trocar de conta ou quando outra aba altera os destaques.
+
   useEffect(() => {
     if (!userId) return;
 
