@@ -299,7 +299,7 @@ async function postJson(url: string, headers: Record<string, string>, body: unkn
 }
 
 const askGemini: Ask = async (apiKey, messages, web) => {
-  const model = env("GEMINI_MODEL") || "gemini-flash-lite-latest";
+  const model = env("GEMINI_MODEL") || "gemini-3.8-flash";
   const base =
     env("GEMINI_API_URL") || "https://generativelanguage.googleapis.com/v1beta";
 
